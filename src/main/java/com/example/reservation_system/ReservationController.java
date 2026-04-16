@@ -58,15 +58,22 @@ public class ReservationController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> updateReservation(
+    public ResponseEntity<Void> deleteReservation(
             @PathVariable("id") Long id
     ) {
-        log.info("Called updateReservation id={}",
-                id);
+        log.info("Called updateReservation id={}", id);
         reservationService.deleteReservation(id);
         return ResponseEntity.ok()
                 .build();
     }
 
+    @PutMapping("/{id}/approve")
+    public ResponseEntity<Reservation> approveReservation(
+            @PathVariable("id") Long id
+    ) {
+        log.info("Called approveReservation id={}", id);
+        var reservation = reservationService.approveReservation(id);
+        return ResponseEntity.ok(reservation);
+    }
 
 }
