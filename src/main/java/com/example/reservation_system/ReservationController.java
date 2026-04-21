@@ -1,6 +1,5 @@
 package com.example.reservation_system;
 
-import org.slf4j.ILoggerFactory;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -57,12 +56,12 @@ public class ReservationController {
         return ResponseEntity.ok(updated);
     }
 
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteReservation(
+    @DeleteMapping("/{id}/cancel")
+    public ResponseEntity<Void> cancelReservation(
             @PathVariable("id") Long id
     ) {
-        log.info("Called updateReservation id={}", id);
-        reservationService.deleteReservation(id);
+        log.info("Called cancelReservation id={}", id);
+        reservationService.cancelReservation(id);
         return ResponseEntity.ok()
                 .build();
     }
