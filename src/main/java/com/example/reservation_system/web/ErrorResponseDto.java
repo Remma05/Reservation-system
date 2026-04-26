@@ -1,6 +1,5 @@
-package com.example.reservation_system;
+package com.example.reservation_system.web;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 public record ErrorResponseDto(
